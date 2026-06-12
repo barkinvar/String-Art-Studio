@@ -1,0 +1,10 @@
+{
+  "name": "string-art-studio",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Image → string-art pin-sequence simulator for a DIY two-stepper machine (Phase 1). Deliberately dependency-free: the app must run from file:// with zero install.",
+  "scripts": {
+    "test": "node --test test/",
+    "serve": "python3 -m http.server 8741"
+  }
+}

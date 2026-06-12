@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>String Art Studio</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>String Art Studio</h1>
+    <span id="stale-badge" hidden data-hint="Parameters changed since this result was computed">stale — recompute</span>
+    <div class="spacer"></div>
+    <select id="preset-select"></select>
+    <button id="btn-save-preset" class="ghost" data-hint="Save the current parameters as a named preset (crop excluded)">Save</button>
+    <button id="btn-delete-preset" class="ghost" hidden data-hint="Delete the selected saved preset">Delete</button>
+    <button id="btn-reset" class="ghost" data-hint="Reset all parameters to defaults">Reset</button>
+    <button id="btn-theme" class="ghost" data-hint="Theme: follow the system, or force dark / light"></button>
+    <label id="auto-label" data-hint="Recompute automatically whenever a solve-affecting setting changes. Best on fast machines — every tweak restarts the solve.">
+      <input type="checkbox" id="auto-compute" /> Auto
+    </label>
+    <button id="btn-compute" class="primary">Compute</button>
+  </header>
+
+  <main>
+    <aside id="sidebar">
+      <div class="btn-row">
+        <button id="btn-load" data-hint="Pick an image file — or drop one anywhere, or paste from the clipboard">Load image…</button>
+      </div>
+      <input type="file" id="file-input" accept="image/*" hidden />
+      <div id="warnings" class="warning" hidden></div>
+      <div id="controls-panel"></div>
+      <details open>
+        <summary>Export / Import</summary>
+        <div class="btn-col">
+          <button id="btn-export-png">Export PNG</button>
+          <button id="btn-export-json">Export sequence (JSON)</button>
+          <button id="btn-export-txt">Export pin list (TXT)</button>
+          <button id="btn-import" class="ghost">Import sequence JSON…</button>
+          <input type="file" id="import-input" accept="application/json,.json" hidden />
+        </div>
+      </details>
+      <p class="fineprint">
+        Simulation assumes ideal straight, zero-diameter thread on point pins —
+        real results vary with tension, pin diameter, and thread buildup on
+        long (&gt;5000-line) designs.
+      </p>
+    </aside>
+
+    <section id="stage">
+      <div class="canvas-grid">
+        <figure class="canvas-wrap">
+          <canvas id="target-canvas"></canvas>
+          <div id="target-hint"><span>Drop / paste an image<br />or <b>click here to browse</b></span></div>
+          <figcaption>
+            <select id="view-select">
+              <option value="target">Target</option>
+              <option value="residual">Residual heat-map</option>
+            </select>
+          </figcaption>
+        </figure>
+        <figure class="canvas-wrap">
+          <canvas id="result-canvas"></canvas>
+          <canvas id="overlay-canvas"></canvas>
+          <figcaption>Result</figcaption>
+        </figure>
+      </div>
+
+      <div id="playback">
+        <button id="btn-step-back" data-hint="Step back one line (←)">⏮</button>
+        <button id="btn-play" data-hint="Play / pause threading order (space)">▶</button>
+        <button id="btn-step-fwd" data-hint="Step forward one line (→)">⏭</button>
+        <button id="btn-to-end" data-hint="Jump to the finished result">⇥</button>
+        <input type="range" id="scrub" min="0" max="0" value="0" />
+        <label class="speed">
+          <input type="range" id="speed-range" min="0" max="100" value="55" />
+          <span id="speed-out"></span>
+        </label>
+      </div>
+      <div id="play-readout">
+        <span id="play-info"></span>
+        <span id="pin-display"></span>
+      </div>
+
+      <div id="stats"></div>
+      <div id="status-text"></div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+
+  <!-- classic scripts (file:// friendly); order matters: core → ui → app -->
+  <script src="js/core/geometry.js"></script>
+  <script src="js/core/imageproc.js"></script>
+  <script src="js/core/solver.js"></script>
+  <script src="js/core/sequence.js"></script>
+  <script src="js/ui/imageload.js"></script>
+  <script src="js/ui/controls.js"></script>
+  <script src="js/ui/renderer.js"></script>
+  <script src="js/ui/animator.js"></script>
+  <script src="js/ui/dropdown.js"></script>
+  <script src="js/ui/tooltip.js"></script>
+  <script src="js/ui/app.js"></script>
+</body>
+</html>
